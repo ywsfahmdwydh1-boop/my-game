@@ -445,20 +445,21 @@ function onWire(raw) {
   }
   if (m.t === 'who') { if (S.me === 'M' && S.gs) sendState(true); return; }
   if (m.t === 'st' && S.me !== 'M') {
-    if (typeof m.rev === 'number' && m.rev < S.rev) return;
+    if (m.s && m.s === S.msess && typeof m.rev === 'number' && m.rev < S.rev) return;
+    if (m.s) S.msess = m.s;
     S.rev = m.rev; S.gs = m.gs; S.partnerAt = now();
     onStateIn();
     return;
   }
   if (m.t === 'act' && S.me === 'M') {
-    if (m.rev !== S.rev) return;
     handleAct(m.a);
   }
 }
+const SESS = Math.random().toString(36).slice(2, 10);
 function sendState(force) {
   if (S.me !== 'M' || !S.gs) return;
   S.rev++;
-  send({ t: 'st', f: 'M', rev: S.rev, gs: S.gs });
+  send({ t: 'st', f: 'M', s: SESS, rev: S.rev, gs: S.gs });
 }
 function act(a) { send({ t: 'act', f: S.me, rev: S.rev, a: a }); }
 

@@ -514,7 +514,7 @@ function screenSplash() {
     '</div>'
   );
   app.querySelectorAll('[data-pick]').forEach((b) => {
-    b.onclick = () => { S.me = b.dataset.pick; store.set('my.who', S.me); buzz(18); hearts(12); go('home'); };
+    b.onclick = () => { S.me = b.dataset.pick; if (!location.search.match(/[?&]as=/)) store.set('my.who', S.me); buzz(18); hearts(12); go('home'); };
   });
 }
 
@@ -1119,7 +1119,8 @@ const Xo = {
 
 /* ============ boot ============ */
 (function boot() {
-  const saved = store.get('my.who');
+  const forced = (location.search.match(/[?&]as=([MY])(?:&|$)/) || [])[1];
+  const saved = forced || store.get('my.who');
   if (saved === 'M' || saved === 'Y') S.me = saved;
   Net.start();
   if (S.me) { S.screen = 'home'; render(); } else { S.screen = 'splash'; screenSplash(); }

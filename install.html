@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>M&Y · تثبيت اللعبة</title>
+<meta name="theme-color" content="#140a12">
+<style>
+:root{--m:#ff5d8f;--y:#f7c873;--mut:rgba(255,255,255,.62)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#2a1226 0%,#140a12 55%,#0d060b 100%);color:#fff;
+font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh;padding:22px 18px 40px}
+.wrap{max-width:520px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#ffb3cd,#ff5d8f 55%,#b3164f);
+display:grid;place-items:center;font-weight:900;font-size:15px;box-shadow:0 10px 30px rgba(255,93,143,.35)}
+h1{font-size:24px;margin:0;font-weight:900}
+.sub{color:var(--mut);font-size:12px;margin-top:2px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);
+border-radius:20px;padding:18px;margin-top:16px}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:900;font-family:inherit;
+background:linear-gradient(135deg,#ffb3cd,#ff5d8f);color:#2a0715;text-align:center;text-decoration:none;cursor:pointer;
+box-shadow:0 12px 28px rgba(255,93,143,.32);transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.18);color:#fff;box-shadow:none;margin-top:10px;font-weight:700}
+.btn[disabled]{opacity:.6}
+.note{font-size:12.5px;color:var(--mut);line-height:1.8;margin:10px 0 0}
+h2{font-size:16px;margin:0 0 10px;font-weight:900;color:var(--y)}
+ol{margin:0;padding-inline-start:20px}
+li{font-size:14px;line-height:1.95;margin-bottom:6px}
+.tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(247,200,115,.14);
+color:var(--y);font-weight:800;margin-bottom:8px}
+.heart{text-align:center;font-size:22px;margin:18px 0 4px;color:var(--m)}
+.foot{text-align:center;font-size:11.5px;color:rgba(255,255,255,.35);margin-top:18px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="logo">M&amp;Y</div>
+    <div><h1>M&amp;Y</h1><div class="sub">لعبة الاتنين · التثبيت على الموبايل</div></div>
+  </div>
+  <div class="card">
+    <span class="tag">أندرويد · تطبيق</span>
+    <button class="btn" id="dl" disabled>بجهّز الملف…</button>
+    <p class="note" id="hint">استنى ثانية، بجهّز التطبيق…</p>
+    <a class="btn ghost" href="app.html">أو افتح اللعبة من المتصفح</a>
+  </div>
+  <div class="card">
+    <h2>خطوات التثبيت على أندرويد</h2>
+    <ol>
+      <li>اضغط زر التحميل فوق، واستنى الملف ينزل (M&amp;Y.apk).</li>
+      <li>افتح الملف من إشعار التحميل أو من مجلد «التنزيلات».</li>
+      <li>لو الموبايل سأل «السماح بالتثبيت من هذا المصدر؟» اختار <b>السماح</b> وكمّل.</li>
+      <li>هتلاقي أيقونة <b>M&amp;Y</b> على الشاشة. افتحها واختار «أنا M» أو «أنا Y».</li>
+    </ol>
+    <p class="note">لو ظهر «التطبيق مش متثبت»: امسح أي نسخة قديمة الأول وبعدين ثبّت تاني.</p>
+  </div>
+  <div class="card">
+    <h2>آيفون (من غير تطبيق)</h2>
+    <ol>
+      <li>افتح <a href="app.html" style="color:var(--m)">اللعبة</a> من متصفح <b>Safari</b>.</li>
+      <li>اضغط زر المشاركة تحت.</li>
+      <li>اختار <b>إضافة إلى الشاشة الرئيسية</b>.</li>
+    </ol>
+  </div>
+  <div class="heart">♥</div>
+  <div class="foot">لعبة خاصة ليكو انتو الاتنين · مفيش حسابات ولا تسجيل<br>لازم الاتنين يكونو فاتحين اللعبة عشان يلعبو مع بعض</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('dl'), hint=document.getElementById('hint');
+  fetch('apk.b64').then(function(r){return r.text()}).then(function(t){
+    var b64=t.replace(/\s+/g,''), bin=atob(b64), n=bin.length, u=new Uint8Array(n), i;
+    for(i=0;i<n;i++) u[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([u],{type:'application/vnd.android.package-archive'}));
+    btn.disabled=false; btn.textContent='نزّل التطبيق (M&Y.apk)';
+    btn.onclick=function(){
+      var a=document.createElement('a');
+      a.href=url; a.download='M&Y.apk'; document.body.appendChild(a); a.click(); a.remove();
+      hint.textContent='لو التحميل مابدأش اضغط تاني. بعد ما ينزل افتح الملف وكمّل الخطوات.';
+    };
+    hint.textContent='الملف جاهز · حجمه حوالي ٤١ كيلو بايت.';
+  }).catch(function(){
+    hint.textContent='مش عارف أجهّز الملف دلوقتي. جرّب تحديث الصفحة، أو العب من المتصفح.';
+  });
+})();
+</script>
+</body>
+</html>

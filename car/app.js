@@ -537,9 +537,21 @@ const THEMES = {
     sky: ['#2a1b45', '#c4744f'], fog: 0x4a3550, fogNear: 25, fogFar: 170,
     road: '#232630', ground: 0x2f3a2c, sun: '#ffd9b0', amb: 0.6, dir: 0.9,
     dirPos: [-50, 45, -20], glow: 'rgba(255,210,170,.85)', pools: false, accent: '#c98bd6'
+  },
+  highway: {
+    id: 'highway', name: 'طريق سريع', desc: 'سرعة وأضواء بعيدة',
+    sky: ['#04080f', '#141d33'], fog: 0x121a2b, fogNear: 170, fogFar: 720,
+    road: '#17191f', ground: 0x131923, sun: '#bdd3ff', amb: 0.42, dir: 0.62,
+    dirPos: [-30, 70, 40], glow: 'rgba(180,205,255,.8)', pools: true, accent: '#7fa8ff'
+  },
+  rain: {
+    id: 'rain', name: 'مطر', desc: 'أسفلت مبلول وبرق',
+    sky: ['#060a12', '#1a2333'], fog: 0x18202e, fogNear: 55, fogFar: 360,
+    road: '#14161c', ground: 0x161c26, sun: '#9fb6d8', amb: 0.4, dir: 0.42,
+    dirPos: [-20, 50, 25], glow: 'rgba(150,180,230,.7)', pools: true, accent: '#6fa8ff'
   }
 };
-const THEME_LIST = ['city', 'desert', 'mountain'];
+const THEME_LIST = ['city', 'desert', 'mountain', 'highway', 'rain'];
 
 const WORLD = {
   scene: null, theme: null, root: null, fields: [], road: null,
@@ -635,8 +647,11 @@ function buildWorld(scene, themeId) {
   /* ---- ground ---- */
   const gTex = texAsphalt('#2a2c33');
   gTex.repeat.set(60, 60);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400),
-    new THREE.MeshStandardMaterial({ color: 0x2a3242, roughness: 0.95, metalness: 0.0, map: gTex }));
+  const gCol = T.id === 'city' ? 0x252d3d : T.id === 'highway' ? 0x0b0f17 : T.id === 'rain' ? 0x0e1219 : T.ground;
+  const gMat = (T.id === 'highway' || T.id === 'rain')
+    ? new THREE.MeshBasicMaterial({ color: gCol })
+    : new THREE.MeshStandardMaterial({ color: gCol, roughness: 0.98, metalness: 0.0, map: gTex, envMapIntensity: 0.08 });
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), gMat);
   ground.rotation.x = -Math.PI / 2;
   ground.position.set(0, -0.03, 200);
   ground.receiveShadow = true;
@@ -650,6 +665,7 @@ function buildWorld(scene, themeId) {
   asN.repeat.set(4, 76);
   const roadMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: asTex, normalMap: asN,
     normalScale: new THREE.Vector2(0.85, 0.85), roughness: 0.62, metalness: 0.12, envMapIntensity: 0.55 });
+  if (T.id === 'rain') { roadMat.roughness = 0.38; roadMat.metalness = 0.42; roadMat.envMapIntensity = 0.9; roadMat.color.setHex(0x9aa2b0); }
   const road = new THREE.Mesh(new THREE.PlaneGeometry(ROAD_W, ROAD_LEN), roadMat);
   road.rotation.x = -Math.PI / 2;
   road.position.set(0, 0, ROAD_Z);
@@ -685,6 +701,7 @@ function buildWorld(scene, themeId) {
   const walkMat = new THREE.MeshStandardMaterial({ color: 0xa8b0c2, map: walkTex, roughness: 0.9, metalness: 0.02 });
   const curbMat = new THREE.MeshStandardMaterial({ color: 0x9aa4b8, roughness: 0.75, metalness: 0.1 });
   [-1, 1].forEach((sgn) => {
+    if (T.id === 'highway') return;
     const walk = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.2, ROAD_LEN), walkMat);
     walk.position.set(sgn * (ROAD_W / 2 + 1.8), 0.1, ROAD_Z);
     walk.receiveShadow = true;
@@ -710,7 +727,7 @@ function buildWorld(scene, themeId) {
     return o;
   };
 
-  if (T.id === 'city') {
+  if (T.id === 'city' || T.id === 'rain') {
     /* dry grass + dirt patches on the city ground, one draw call */
     const patchMat = new THREE.MeshStandardMaterial({ color: 0x2b3a2c, roughness: 1.0 });
     const patches = makeField(new THREE.BoxGeometry(1, 0.12, 1), patchMat, 54, () => rep({
@@ -797,6 +814,74 @@ function buildWorld(scene, themeId) {
     WORLD.fields.push({ f: mts, kind: 'mt' });
   }
 
+  if (T.id === 'highway') {
+    const railMat = new THREE.MeshStandardMaterial({ color: 0x4a5464, metalness: 0.5, roughness: 0.55, envMapIntensity: 0.35 });
+    const postMat = new THREE.MeshStandardMaterial({ color: 0x4a5361, metalness: 0.6, roughness: 0.5 });
+    [-1, 1].forEach((sgn) => {
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.34, ROAD_LEN), railMat);
+      rail.position.set(sgn * (ROAD_W / 2 + 1.15), 0.82, ROAD_Z);
+      WORLD.root.add(rail);
+      const rail2 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.18, ROAD_LEN), railMat);
+      rail2.position.set(sgn * (ROAD_W / 2 + 1.15), 0.5, ROAD_Z);
+      WORLD.root.add(rail2);
+    });
+    /* shoulder strips so the sides read as ground, not void */
+    const shMat = new THREE.MeshBasicMaterial({ color: 0x222834 });
+    [-1, 1].forEach((sgn) => {
+      const sh = new THREE.Mesh(new THREE.BoxGeometry(5, 0.14, ROAD_LEN), shMat);
+      sh.position.set(sgn * (ROAD_W / 2 + 3.5), 0.07, ROAD_Z);
+      sh.receiveShadow = true;
+      WORLD.root.add(sh);
+    });
+    const posts = makeField(new THREE.BoxGeometry(0.12, 0.9, 0.12), postMat, 90, () => rep({
+      x: (Math.random() < 0.5 ? -1 : 1) * (ROAD_W / 2 + 1.15), y: 0.45, z: 0 }));
+    WORLD.root.add(posts.im);
+    WORLD.fields.push({ f: posts, kind: 'post' });
+
+    const gMat = new THREE.MeshStandardMaterial({ color: 0x2b3240, metalness: 0.6, roughness: 0.45 });
+    const gSign = new THREE.MeshStandardMaterial({ color: 0x123f26, emissive: 0x0a2a19, emissiveIntensity: 0.9, roughness: 0.7 });
+    const gant = makeField(new THREE.BoxGeometry(19, 0.5, 0.4), gMat, 5, () => rep({ x: 0, y: 7.2, z: 0 }));
+    WORLD.root.add(gant.im);
+    WORLD.fields.push({ f: gant, kind: 'gantry' });
+    const signs = makeField(new THREE.BoxGeometry(5.2, 1.9, 0.18), gSign, 5, () => rep({ x: rnd(-3, 3), y: 6.1, z: 0 }));
+    WORLD.root.add(signs.im);
+    WORLD.fields.push({ f: signs, kind: 'sign' });
+
+    const farMat = new THREE.MeshStandardMaterial({ color: 0x090d15, roughness: 1, metalness: 0.0, envMapIntensity: 0.05 });
+    const far = makeField(new THREE.BoxGeometry(1, 1, 1), farMat, 44, () => rep({
+      x: (Math.random() < 0.5 ? -1 : 1) * rnd(90, 320), y: 0, z: 0, sx: rnd(14, 40), sy: rnd(20, 90), sz: rnd(14, 40) }));
+    far.st.forEach((o) => { o.y = o.sy / 2; });
+    WORLD.root.add(far.im);
+    WORLD.fields.push({ f: far, kind: 'far' });
+
+    const poleMat = new THREE.MeshStandardMaterial({ color: 0x2a2f3c, metalness: 0.7, roughness: 0.4 });
+    const lampMat = new THREE.MeshStandardMaterial({ color: 0xfff0c8, emissive: 0xffd98a, emissiveIntensity: 3.2 });
+    const poles = makeField(new THREE.CylinderGeometry(0.14, 0.18, 8, 6), poleMat, 18, () => rep({ x: (Math.random() < 0.5 ? -1 : 1) * 8.4, y: 4, z: 0 }));
+    WORLD.root.add(poles.im);
+    WORLD.fields.push({ f: poles, kind: 'pole' });
+    const heads = makeField(new THREE.BoxGeometry(1.1, 0.18, 0.5), lampMat, 18, (i) => {
+      const p = poles.st[i];
+      return { x: p.x * 0.86, y: 8.1, z: p.z };
+    });
+    WORLD.root.add(heads.im);
+    WORLD.fields.push({ f: heads, kind: 'head', ref: poles });
+  }
+
+  if (T.id === 'rain') {
+    const rainMat = new THREE.MeshBasicMaterial({ color: 0xa8c6ff, transparent: true, opacity: 0.5, depthWrite: false });
+    const rain = makeField(new THREE.BoxGeometry(0.035, 0.85, 0.035), rainMat, 520, () => ({
+      x: rnd(-26, 26), y: rnd(0.5, 30), z: rnd(-60, 90) }));
+    WORLD.root.add(rain.im);
+    WORLD.fields.push({ f: rain, kind: 'rain' });
+
+    const sheenMat = new THREE.MeshStandardMaterial({ color: 0x141b28, roughness: 0.16, metalness: 0.6, envMapIntensity: 0.9 });
+    [-1, 1].forEach((sgn) => {
+      const s = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.05, ROAD_LEN), sheenMat);
+      s.position.set(sgn * (ROAD_W / 2 + 1.8), 0.205, ROAD_Z);
+      WORLD.root.add(s);
+    });
+  }
+
   WORLD.dist = 0;
   return WORLD;
 }
@@ -813,6 +898,14 @@ function updateWorld(dt, speed) {
   for (let k = 0; k < WORLD.fields.length; k++) {
     const F = WORLD.fields[k], st = F.f.st;
     for (let i = 0; i < st.length; i++) {
+      if (F.kind === 'rain') {
+        const o = st[i];
+        o.y -= 30 * dt;
+        o.z -= speed * dt;
+        if (o.y < 0.15 || o.z < -70) { o.y = rnd(16, 34); o.z = rnd(-40, 95); o.x = rnd(-26, 26); }
+        F.f.write(i);
+        continue;
+      }
       st[i].z -= speed * dt;
       if (st[i].z < -80) {
         st[i].z = 460 + rnd(0, 40);
@@ -820,6 +913,7 @@ function updateWorld(dt, speed) {
         if (F.kind === 'rock') { st[i].sx = rnd(1, 4.5); st[i].sy = rnd(0.8, 3.4); st[i].sz = rnd(1, 4.5); st[i].y = st[i].sy * 0.35; st[i].x = (Math.random() < 0.5 ? -1 : 1) * rnd(11, 70); }
         if (F.kind === 'cactus') { st[i].x = (Math.random() < 0.5 ? -1 : 1) * rnd(10, 40); st[i].sy = rnd(0.7, 1.5); st[i].y = 1.7 * st[i].sy; }
         if (F.kind === 'trunk') { st[i].x = (Math.random() < 0.5 ? -1 : 1) * rnd(10, 40); }
+        if (F.kind === 'far') { st[i].sx = rnd(14, 40); st[i].sy = rnd(20, 90); st[i].sz = rnd(14, 40); st[i].y = st[i].sy / 2; st[i].x = (Math.random() < 0.5 ? -1 : 1) * rnd(90, 320); }
       }
       F.f.write(i);
       if (F.ref) { /* followers keep the same z as their reference */
@@ -831,6 +925,14 @@ function updateWorld(dt, speed) {
     }
     F.f.im.instanceMatrix.needsUpdate = true;
   }
+  if (T.id === 'rain' && WORLD.lights && WORLD.lights.hemi) {
+    WORLD.flashT = Math.max(0, (WORLD.flashT || 0) - dt);
+    if (WORLD.flashT <= 0 && Math.random() < dt * 0.18) WORLD.flashT = 0.18;
+    const f = WORLD.flashT > 0 ? WORLD.flashT / 0.18 : 0;
+    WORLD.lights.hemi.intensity = T.amb + f * 2.6;
+    if (WORLD.lights.dir) WORLD.lights.dir.intensity = T.dir + f * 1.6;
+  }
+
   /* sun sprite follows so it never leaves the sky */
   if (WORLD.sun) WORLD.sun.position.z = WORLD.sun.position.z; /* static */
 }
@@ -869,7 +971,13 @@ const MISSION_POOL = [
   { id: 'speed', txt: 'وصل {n} كم/س', n: 120, reward: 100 },
   { id: 'clean', txt: 'امشي {n} متر من غير خبطة', n: 700, reward: 200 },
   { id: 'coins', txt: 'اجمع {n} عملة', n: 45, reward: 220 },
-  { id: 'dist', txt: 'امشي {n} متر', n: 2500, reward: 260 }
+  { id: 'dist', txt: 'امشي {n} متر', n: 2500, reward: 260 },
+  { id: 'over', txt: 'عدّي {n} عربية', n: 15, reward: 140 },
+  { id: 'clean', txt: 'امشي {n} متر من غير خبطة', n: 350, reward: 130 },
+  { id: 'speed', txt: 'وصل {n} كم/س', n: 150, reward: 170 },
+  { id: 'coins', txt: 'اجمع {n} عملة', n: 70, reward: 300 },
+  { id: 'dist', txt: 'امشي {n} متر', n: 4000, reward: 380 },
+  { id: 'clean', txt: 'امشي {n} متر من غير خبطة', n: 1500, reward: 340 }
 ];
 
 function newMission() {
@@ -1699,4 +1807,4 @@ function renderShop(tab) {
     '<button class="sbuy' + (it.own ? ' own' : '') + '" data-i="' + i + '">' + it.btn + '</button></div>').join('');
   $$('#shList .sbuy').forEach((b) => { b.onclick = () => items[+b.dataset.i].fn(); });
   $$('.tab').forEach((t) => t.classList.toggle('sel', t.dataset.tab === tab));
-                          }
+      }

@@ -84,7 +84,8 @@
     var list = $('#histList'), n = S.history.length;
     $('#histCount').textContent = n ? (n + ' حساب') : '';
     if (!n) {
-      list.innerHTML = '<div class="hist-empty"><div class="ico">⌛</div><p>لسه مفيش حسابات.<br>أي حاجة تحسبها هتلاقيها هنا، وتقدر تفتحها وتعدّل فيها.</p></div>';
+      list.innerHTML = '<div class="hist-empty"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.4V12l3.3 2.1"/></svg></div>' +
+        '<h3>لسه مفيش حسابات</h3><p>أي عملية تحسبها هتتسجل هنا، وتقدر ترجع لها وتكمّل منها.</p></div>';
       return;
     }
     var html = '';
@@ -630,6 +631,11 @@
   window.addEventListener('orientationchange', function () { setTimeout(function () { fitIOS(); fitSkin(); }, 120); });
   setTimeout(fitIOS, 30);
   setTimeout(fitIOS, 400);
+  if (window.ICON_192) {
+    var _ai = document.createElement('link');
+    _ai.rel = 'apple-touch-icon'; _ai.sizes = '180x180'; _ai.href = window.ICON_192;
+    document.head.appendChild(_ai);
+  }
   if (window.SKIN_DATA) { var _si = document.querySelector('.skin-img'); if (_si) _si.src = window.SKIN_DATA; }
   setTimeout(fitSkin, 30);
   setTimeout(fitSkin, 400);

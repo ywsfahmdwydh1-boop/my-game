@@ -123,6 +123,7 @@
     for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('on', tabs[i].dataset.tab === t);
     if (t === 'history') renderHistory();
     render();
+    if (t === 'sci') fitSkin();
   }
 
   /* ---------------- simple (iPhone) ---------------- */
@@ -230,20 +231,81 @@
       '<span class="dn">' + (k[2] || '&nbsp;') + '</span></div>';
   }
 
+  var SKIN_KEYS = [
+    ["shift","shift",9.59,35.14,8.13,3.86],
+    ["alpha","alpha",22.28,35.14,8.13,3.86],
+    ["mode","mode",63.9,35.21,9.43,3.71],
+    ["on","ac",78.86,35.29,7.48,3.55],
+    ["up","@up",44.39,34.98,9.11,4.32],
+    ["left","@left",33.66,38.46,9.76,4.32],
+    ["ok","@ok",44.55,38.53,8.78,4.17],
+    ["right","@right",54.31,38.46,9.76,4.32],
+    ["down","@down",44.39,41.93,9.11,4.32],
+    ["calc","calc",8.13,43.47,11.38,3.55],
+    ["solve","eq",22.11,43.47,10.41,3.55],
+    ["inv","inv",62.6,43.47,11.71,3.55],
+    ["logb","logb",77.24,43.47,11.38,3.55],
+    ["frac","frac",7.32,48.26,12.03,3.55],
+    ["sqrt","sqrt",21.63,48.26,12.03,3.55],
+    ["sq","sq",35.45,48.26,12.03,3.55],
+    ["pow","pow",48.78,48.26,12.03,3.55],
+    ["log","log",62.6,48.26,12.03,3.55],
+    ["ln","ln",76.1,48.26,12.03,3.55],
+    ["neg","neg",8.78,54.67,11.71,3.55],
+    ["dms","dms",21.79,54.67,11.71,3.55],
+    ["hyp","hyp",35.61,54.67,11.71,3.55],
+    ["sin","sin",49.43,54.67,11.71,3.55],
+    ["cos","cos",63.25,54.67,11.71,3.55],
+    ["tan","tan",76.26,54.67,11.71,3.55],
+    ["rcl","rcl",8.13,60.08,12.03,3.55],
+    ["eng","eng",21.95,60.08,12.03,3.55],
+    ["lp","lp",36.26,60.08,12.03,3.55],
+    ["rp","rp",49.27,60.08,12.03,3.55],
+    ["sd","sd",62.6,60.08,12.03,3.55],
+    ["mplus","mplus",76.1,60.08,12.03,3.55],
+    ["k7","d:7",7.8,66.18,14.31,4.94],
+    ["k8","d:8",24.07,66.18,14.31,4.94],
+    ["k9","d:9",40.33,66.18,14.31,4.94],
+    ["del","del",57.72,66.18,13.98,4.94],
+    ["ac","ac",75.45,66.18,13.66,4.94],
+    ["k4","d:4",7.8,73.13,14.31,4.94],
+    ["k5","d:5",24.07,73.13,14.31,4.94],
+    ["k6","d:6",40.33,73.13,14.31,4.94],
+    ["mul","op:*",57.56,73.13,12.36,4.94],
+    ["div","op:/",75.61,73.13,12.68,4.94],
+    ["k1","d:1",7.8,80.15,14.31,4.94],
+    ["k2","d:2",24.07,80.15,14.31,4.94],
+    ["k3","d:3",40.33,80.15,14.31,4.94],
+    ["plus","op:+",57.56,80.15,12.36,4.94],
+    ["minus","op:-",75.61,80.15,12.68,4.94],
+    ["k0","d:0",8.62,86.72,14.31,4.94],
+    ["dot","dot",25.37,86.72,13.66,4.94],
+    ["e10","e10",40.81,86.72,14.96,4.94],
+    ["ans","ans",57.72,86.72,13.98,4.94],
+    ["eq","eq",75.45,86.72,13.66,4.94]
+  ];
+
   function buildSci() {
-    var html = '<div class="top-grid">';
-    SCI_TOP.forEach(function (k) { html += cell(k); });
-    html += '<div class="padwrap"><div class="pad" id="dpad"></div></div></div>';
-    html += '<div class="fn-grid">';
-    SCI_FN.forEach(function (k) { html += cell(k); });
-    html += '</div><div class="num-grid">';
-    SCI_NUM.forEach(function (k) { html += ncell(k); });
-    html += '</div>';
+    var html = '';
+    for (var i = 0; i < SKIN_KEYS.length; i++) {
+      var k = SKIN_KEYS[i], act = k[1];
+      var attr = act.charAt(0) === '@' ? 'data-d="' + act.slice(1) + '"' : 'data-a="' + act + '"';
+      html += '<button class="hit" ' + attr + ' aria-label="' + k[0] + '" style="left:' + k[2] +
+        '%;top:' + k[3] + '%;width:' + k[4] + '%;height:' + k[5] + '%"></button>';
+    }
     $('#sciKeys').innerHTML = html;
-    $('#dpad').innerHTML =
-      '<span></span><button data-d="up">\u25b2</button><span></span>' +
-      '<button data-d="left">\u25c0</button><button data-d="ok" class="ok">OK</button><button data-d="right">\u25b6</button>' +
-      '<span></span><button data-d="down">\u25bc</button><span></span>';
+    fitSkin();
+  }
+
+  function fitSkin() {
+    var st = $('#sciStage'), sk = $('#sciSkin');
+    if (!st || !sk) return;
+    var w = st.clientWidth, h = st.clientHeight;
+    if (!w || !h) return;
+    var W = Math.min(w, h * 615 / 1295), H = W * 1295 / 615;
+    sk.style.width = W + 'px';
+    sk.style.height = H + 'px';
+    sk.style.setProperty('--sh', H + 'px');
   }
 
   function sciInsert(txt) {
@@ -563,10 +625,12 @@
   bind();
   renderHistory();
   render();
-  window.addEventListener('resize', function () { fitIOS(); });
-  window.addEventListener('orientationchange', function () { setTimeout(fitIOS, 120); });
+  window.addEventListener('resize', function () { fitIOS(); fitSkin(); });
+  window.addEventListener('orientationchange', function () { setTimeout(function () { fitIOS(); fitSkin(); }, 120); });
   setTimeout(fitIOS, 30);
   setTimeout(fitIOS, 400);
+  setTimeout(fitSkin, 30);
+  setTimeout(fitSkin, 400);
   var hash = (location.hash || '').replace('#', '');
   if (hash === 'sci' || hash === 'history' || hash === 'simple') setTab(hash);
 

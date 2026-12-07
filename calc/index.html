@@ -183,10 +183,15 @@ body::after{content:"";position:fixed;inset:auto -20% -35% -20%;height:60%;point
   letter-spacing:-.4px;font-variant-numeric:tabular-nums}
 .hist-item .hb{font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:999px;white-space:nowrap;
   color:#c8b184;background:rgba(233,195,122,.10);border:1px solid rgba(233,195,122,.22)}
-.hist-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+.hist-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
   color:var(--dim);text-align:center;padding:20px}
-.hist-empty .ico{font-size:34px;opacity:.5}
-.hist-empty p{margin:0;font-size:13px;line-height:1.8;max-width:230px}
+.hist-empty .ico{width:74px;height:74px;border-radius:24px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(165deg,rgba(233,195,122,.14),rgba(255,255,255,.03));
+  border:1px solid rgba(233,195,122,.22);box-shadow:0 18px 34px -24px #000,inset 0 1px 0 rgba(255,255,255,.08)}
+.hist-empty .ico svg{width:32px;height:32px;stroke:#e9c37a;fill:none;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.hist-empty h3{margin:0;font-size:14.5px;font-weight:800;color:#e9ecf5;letter-spacing:.1px}
+.hist-empty p{margin:0;font-size:12.5px;line-height:1.85;max-width:236px}
 .hist-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding-bottom:2px}
 .hb-btn{padding:14px 10px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.055);
   color:var(--ink);font:800 13.5px/1 system-ui;display:flex;align-items:center;justify-content:center;gap:7px}

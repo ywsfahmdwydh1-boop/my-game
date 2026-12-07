@@ -1,0 +1,21 @@
+{
+  "name": "سرعة — عربيات 3D",
+  "short_name": "سرعة",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07080d",
+  "theme_color": "#07080d",
+  "lang": "ar",
+  "dir": "rtl",
+  "description": "لعبة سواقة 3D بتشتغل في المتصفح، أوف لاين.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

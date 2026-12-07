@@ -1,9 +1,10 @@
 /* calc2 app service worker — only ever touches its own "car-" caches */
 const PREFIX = 'calc2-';
-const CACHE = 'calc2-v2';
+const CACHE = 'calc2-v3';
 const ASSETS = ['./', './index.html', './app.js?v=2055', './manifest.json', '../calc/engine.js', '../calc/modes.js', '../calc/icon.svg', '../calc/1-skin480.webp', '../calc/skin-data.js'];
 const EXTRA = ['/my-game/calc/'];
 const own = (k) => k.indexOf(PREFIX) === 0;
+const legacy = (k) => k === 'calc2-v1';
 const SCOPE = new URL(self.registration.scope).pathname;
 const inScope = (p) => [SCOPE].concat(EXTRA).some((s) => p.indexOf(s) === 0);
 
@@ -13,7 +14,7 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
-    .then((ks) => Promise.all(ks.filter((k) => own(k) && k !== CACHE).map((k) => caches.delete(k))))
+    .then((ks) => Promise.all(ks.filter((k) => (own(k) || legacy(k)) && k !== CACHE).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 

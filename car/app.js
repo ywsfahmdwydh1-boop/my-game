@@ -523,7 +523,7 @@ const THEMES = {
   city: {
     id: 'city', name: 'ليل المدينة', desc: 'نور وناطحات سحاب',
     sky: ['#0a1330', '#243354'], fog: 0x1d2a4a, fogNear: 120, fogFar: 560,
-    road: '#1b1d24', ground: 0x0a0c13, sun: '#cfe0ff', amb: 0.55, dir: 0.75,
+    road: '#1b1d24', ground: 0x1d2430, sun: '#cfe0ff', amb: 0.55, dir: 0.75,
     dirPos: [-40, 60, 30], glow: 'rgba(210,225,255,.85)', pools: true, accent: '#8fb6ff'
   },
   desert: {
@@ -636,7 +636,7 @@ function buildWorld(scene, themeId) {
   const gTex = texAsphalt('#2a2c33');
   gTex.repeat.set(60, 60);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400),
-    new THREE.MeshStandardMaterial({ color: T.ground, roughness: 0.95, metalness: 0.0, map: gTex }));
+    new THREE.MeshStandardMaterial({ color: 0x2a3242, roughness: 0.95, metalness: 0.0, map: gTex }));
   ground.rotation.x = -Math.PI / 2;
   ground.position.set(0, -0.03, 200);
   ground.receiveShadow = true;
@@ -679,6 +679,30 @@ function buildWorld(scene, themeId) {
   });
   WORLD.dashTex = dTex;
 
+  /* ---- sidewalks + curbs so the road never floats on a void ---- */
+  const walkTex = texAsphalt('#3c424e');
+  walkTex.repeat.set(2, 90);
+  const walkMat = new THREE.MeshStandardMaterial({ color: 0xa8b0c2, map: walkTex, roughness: 0.9, metalness: 0.02 });
+  const curbMat = new THREE.MeshStandardMaterial({ color: 0x9aa4b8, roughness: 0.75, metalness: 0.1 });
+  [-1, 1].forEach((sgn) => {
+    const walk = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.2, ROAD_LEN), walkMat);
+    walk.position.set(sgn * (ROAD_W / 2 + 1.8), 0.1, ROAD_Z);
+    walk.receiveShadow = true;
+    WORLD.root.add(walk);
+    const curb = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.28, ROAD_LEN), curbMat);
+    curb.position.set(sgn * (ROAD_W / 2 + 0.13), 0.14, ROAD_Z);
+    curb.receiveShadow = true;
+    WORLD.root.add(curb);
+    /* concrete apron behind the pavement so the sides are ground, not void */
+    const apronTex = texAsphalt('#333a47');
+    apronTex.repeat.set(3, 70);
+    const apron = new THREE.Mesh(new THREE.BoxGeometry(18, 0.16, ROAD_LEN),
+      new THREE.MeshStandardMaterial({ color: 0x8f97a8, map: apronTex, roughness: 0.94, metalness: 0.02 }));
+    apron.position.set(sgn * (ROAD_W / 2 + 3.6 + 9), 0.08, ROAD_Z);
+    apron.receiveShadow = true;
+    WORLD.root.add(apron);
+  });
+
   /* ---- scenery per theme ---- */
   const span = 470, back = -70;
   const rep = (o, first) => {
@@ -687,6 +711,12 @@ function buildWorld(scene, themeId) {
   };
 
   if (T.id === 'city') {
+    /* dry grass + dirt patches on the city ground, one draw call */
+    const patchMat = new THREE.MeshStandardMaterial({ color: 0x2b3a2c, roughness: 1.0 });
+    const patches = makeField(new THREE.BoxGeometry(1, 0.12, 1), patchMat, 54, () => rep({
+      x: (Math.random() < 0.5 ? -1 : 1) * rnd(11.5, 24), y: 0.14, z: 0, sx: rnd(1.6, 4.5), sz: rnd(1.6, 4.5), ry: rnd(0, 3.14) }));
+    WORLD.root.add(patches.im);
+    WORLD.fields.push({ f: patches, kind: 'patch' });
     const winTex = texWindows('#0d1019');
     const bMat = new THREE.MeshStandardMaterial({ color: 0x323d54, map: winTex, roughness: 0.55, metalness: 0.3,
       emissive: 0xffffff, emissiveMap: winTex, emissiveIntensity: 3.1 });
@@ -714,6 +744,19 @@ function buildWorld(scene, themeId) {
     pools.im.renderOrder = 2;
     WORLD.root.add(pools.im);
     WORLD.fields.push({ f: poles, kind: 'pole' }, { f: lamps, kind: 'lamp', ref: poles }, { f: pools, kind: 'pool', ref: poles });
+
+    /* street trees on the sidewalks */
+    const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4d3f30, roughness: 0.9 });
+    const leafMat = new THREE.MeshStandardMaterial({ color: 0x2d5539, roughness: 0.92, flatShading: true });
+    const trees = makeField(new THREE.CylinderGeometry(0.12, 0.17, 2.1, 6), trunkMat, 26,
+      () => rep({ x: (Math.random() < 0.5 ? -1 : 1) * (ROAD_W / 2 + 2.5), y: 1.15, z: 0 }));
+    WORLD.root.add(trees.im);
+    const canopy = makeField(new THREE.SphereGeometry(0.78, 7, 5), leafMat, 26, (i) => {
+      const t = trees.st[i];
+      return { x: t.x, y: 2.7, z: t.z, sy: rnd(0.85, 1.2), sx: rnd(0.85, 1.15) };
+    });
+    WORLD.root.add(canopy.im);
+    WORLD.fields.push({ f: trees, kind: 'tree' }, { f: canopy, kind: 'tree', ref: trees });
   }
 
   if (T.id === 'desert') {
@@ -1656,4 +1699,4 @@ function renderShop(tab) {
     '<button class="sbuy' + (it.own ? ' own' : '') + '" data-i="' + i + '">' + it.btn + '</button></div>').join('');
   $$('#shList .sbuy').forEach((b) => { b.onclick = () => items[+b.dataset.i].fn(); });
   $$('.tab').forEach((t) => t.classList.toggle('sel', t.dataset.tab === tab));
-    }
+                          }

@@ -546,12 +546,23 @@ const WORLD = {
   sky: null, sun: null, lights: {}, fog: null, scrollT: 0, dist: 0
 };
 
-function skyMaterial(top, bottom) {
+function skyMaterial(top, bottom, glow) {
   return new THREE.ShaderMaterial({
-    uniforms: { top: { value: new THREE.Color(top) }, bot: { value: new THREE.Color(bottom) } },
+    uniforms: {
+      top: { value: new THREE.Color(top) },
+      bot: { value: new THREE.Color(bottom) },
+      glow: { value: new THREE.Color(glow || '#8fb6ff') }
+    },
     vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-    fragmentShader: 'uniform vec3 top; uniform vec3 bot; varying vec3 vP;' +
-      'void main(){ float h = normalize(vP).y; float t = clamp(h*1.7+0.10, 0.0, 1.0); gl_FragColor = vec4(mix(bot, top, t), 1.0); }',
+    fragmentShader: 'uniform vec3 top; uniform vec3 bot; uniform vec3 glow; varying vec3 vP;' +
+      'void main(){ vec3 n = normalize(vP); float h = n.y;' +
+      ' float t = clamp(h*1.55+0.16, 0.0, 1.0);' +
+      ' vec3 col = mix(bot, top, t);' +
+      ' float band = pow(max(0.0, 1.0 - abs(h)*2.4), 3.0);' +
+      ' col += glow * band * 0.45;' +
+      ' float haze = pow(max(0.0, 1.0 - abs(h)*7.0), 2.0);' +
+      ' col += glow * haze * 0.12;' +
+      ' gl_FragColor = vec4(col, 1.0); }',
     side: THREE.BackSide, depthWrite: false, fog: false
   });
 }
@@ -611,7 +622,7 @@ function buildWorld(scene, themeId) {
   WORLD.lights = { hemi: hemi, dir: dir };
 
   /* ---- sky ---- */
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(520, 20, 12), skyMaterial(T.sky[0], T.sky[1]));
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(520, 24, 16), skyMaterial(T.sky[0], T.sky[1], T.accent));
   WORLD.root.add(sky);
   WORLD.sky = sky;
 
@@ -1645,4 +1656,4 @@ function renderShop(tab) {
     '<button class="sbuy' + (it.own ? ' own' : '') + '" data-i="' + i + '">' + it.btn + '</button></div>').join('');
   $$('#shList .sbuy').forEach((b) => { b.onclick = () => items[+b.dataset.i].fn(); });
   $$('.tab').forEach((t) => t.classList.toggle('sel', t.dataset.tab === tab));
-}
+    }

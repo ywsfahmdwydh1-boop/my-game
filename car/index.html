@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>سرعة — عربيات 3D</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 :root{
   --gold:#f0c97a; --gold2:#d9a94b; --ink:#07080d; --card:rgba(18,20,28,.82);
@@ -305,7 +305,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(-
 
 <div class="load" id="loading">بنجهّز الطريق…</div>
 
-<script src="three.min.js"></script>
+<script src="three.min.js" onerror="window.__threeMissing=1"></script>
+<script>if(!window.THREE){document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');}</script>
 <script src="app.js"></script>
 </body>
 </html>

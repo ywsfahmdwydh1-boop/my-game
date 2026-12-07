@@ -475,9 +475,11 @@ function buildCar(spec, opt) {
   }
 
   /* wheel arches + side crease */
+  const wrA = 0.36 * (spec.type === 'suv' || spec.type === 'pickup' ? 1.12 : 1.0) * wheel.size;
+  const wzA = L * 0.31;
   const archMat = new THREE.MeshStandardMaterial({ color: 0x0a0c11, roughness: 0.75, metalness: 0.2 });
-  [[-1, wz], [1, wz], [-1, -wz], [1, -wz]].forEach((q) => {
-    const a = new THREE.Mesh(new THREE.CylinderGeometry(wr * 1.12, wr * 1.12, 0.10, 12, 1, true, 0, Math.PI), archMat);
+  [[-1, wzA], [1, wzA], [-1, -wzA], [1, -wzA]].forEach((q) => {
+    const a = new THREE.Mesh(new THREE.CylinderGeometry(wrA * 1.12, wrA * 1.12, 0.10, 12, 1, true, 0, Math.PI), archMat);
     a.rotation.z = Math.PI / 2;
     a.rotation.y = Math.PI / 2;
     a.position.set(q[0] * (W / 2 - 0.02), R + 0.02, q[1]);
@@ -1902,4 +1904,4 @@ function renderShop(tab) {
     '<button class="sbuy' + (it.own ? ' own' : '') + '" data-i="' + i + '">' + it.btn + '</button></div>').join('');
   $$('#shList .sbuy').forEach((b) => { b.onclick = () => items[+b.dataset.i].fn(); });
   $$('.tab').forEach((t) => t.classList.toggle('sel', t.dataset.tab === tab));
-}
+   }

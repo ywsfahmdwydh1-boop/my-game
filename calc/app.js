@@ -29,6 +29,15 @@
   }
 
   /* ---------------- helpers ---------------- */
+  function engFormat(x, mode) {
+    if (typeof x !== 'number' || !isFinite(x) || x === 0) return E.formatReal(x);
+    var exp = Math.floor(Math.log10(Math.abs(x)));
+    var e3 = Math.floor(exp / 3) * 3;
+    if (mode === 2) e3 = Math.ceil(exp / 3) * 3;
+    var m = x / Math.pow(10, e3);
+    return E.formatReal(E.clean(m)) + '\u00d710' + E.sup(String(e3));
+  }
+
   function pretty(s) {
     return String(s).replace(/\*/g, '×').replace(/\//g, '÷').replace(/(^|[^\d)])-/g, '$1−');
   }
@@ -433,6 +442,8 @@
         out = f ? (f.d === 1 ? String(f.n) : f.n + '/' + f.d) : E.formatReal(lv);
       } else if (typeof lv === 'object' && lv) {
         out = E.format(lv, { algebra: E.Complex });
+      } else if (st.eng) {
+        out = engFormat(lv, st.eng);
       } else {
         out = E.formatReal(lv, { sig: 10 });
       }

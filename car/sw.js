@@ -1,5 +1,5 @@
-const CACHE = 'speed-v9';
-const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './app.js'];
+const CACHE = 'speed-v11';
+const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './app2.js'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

@@ -186,7 +186,8 @@
       var m = /(\d*\.?\d+)$/.exec(ex);
       out = m ? m[1] : '0';
     }
-    $('#iosExpr').textContent = pretty(ex);
+    var _pe = pretty(ex);
+    $('#iosExpr').textContent = (_pe === out) ? '' : _pe;
     $('#iosOut').textContent = out;
     fitIOSNum();
   }

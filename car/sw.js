@@ -1,9 +1,10 @@
 /* car game service worker — only ever touches its own "car-" caches */
 const PREFIX = 'car-';
-const CACHE = 'car-v17';
+const CACHE = 'car-v18';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './app7.js'];
 const EXTRA = [];
 const own = (k) => k.indexOf(PREFIX) === 0;
+const legacy = (k) => k.indexOf('speed-v') === 0;
 const SCOPE = new URL(self.registration.scope).pathname;
 const inScope = (p) => [SCOPE].concat(EXTRA).some((s) => p.indexOf(s) === 0);
 
@@ -13,7 +14,7 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
-    .then((ks) => Promise.all(ks.filter((k) => own(k) && k !== CACHE).map((k) => caches.delete(k))))
+    .then((ks) => Promise.all(ks.filter((k) => (own(k) || legacy(k)) && k !== CACHE).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 

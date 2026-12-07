@@ -1500,6 +1500,8 @@ function buyUp(kind) {
 
 function refreshRoads() {
   syncCoins();
+  const rc = document.getElementById('rCount');
+  if (rc) rc.textContent = THEME_LIST.length + ' طرق في النسخة دي';
   const el = document.getElementById('rList');
   el.innerHTML = THEME_LIST.map((id) => {
     const t = THEMES[id];
@@ -1807,4 +1809,4 @@ function renderShop(tab) {
     '<button class="sbuy' + (it.own ? ' own' : '') + '" data-i="' + i + '">' + it.btn + '</button></div>').join('');
   $$('#shList .sbuy').forEach((b) => { b.onclick = () => items[+b.dataset.i].fn(); });
   $$('.tab').forEach((t) => t.classList.toggle('sel', t.dataset.tab === tab));
-      }
+}

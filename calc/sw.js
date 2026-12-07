@@ -1,5 +1,5 @@
-const CACHE = 'calc-v3';
-const ASSETS = ['./', './index.html', './app.js', './engine.js', './modes.js', './manifest.json', './icon.svg'];
+const CACHE = 'calc-v5';
+const ASSETS = ['./', './index.html', './app.js', './engine.js', './modes.js', './manifest.json', './icon.svg', './1-skin480.webp'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

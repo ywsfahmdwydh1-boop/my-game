@@ -115,8 +115,8 @@ body::after{content:"";position:fixed;inset:auto -20% -35% -20%;height:60%;point
 /* ---------- keypad ---------- */
 #sciKeys{flex:1;min-height:0;display:flex;flex-direction:column;gap:3px;direction:ltr;position:relative;z-index:2;padding:0 2px}
 .top-grid{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,1fr);gap:2px 4px;flex:1.95;min-height:0}
-.fn-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(3,1fr);gap:2px 4px;flex:3.1;min-height:0}
-.num-grid{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);gap:3px 5px;flex:4.4;min-height:0}
+.fn-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(3,1fr);gap:0 4px;flex:2.5;min-height:0}
+.num-grid{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);gap:3px 5px;flex:4.9;min-height:0}
 
 .cell,.ncell{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;min-width:0;
   cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -125,7 +125,7 @@ body::after{content:"";position:fixed;inset:auto -20% -35% -20%;height:60%;point
   white-space:nowrap;overflow:hidden;max-width:100%;letter-spacing:0}
 .cell .up,.ncell .up{color:#f0b13a}
 .cell .dn,.ncell .dn{color:#dd6159}
-.fk{display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:100%;max-width:46px;height:26px;min-height:13px;
+.fk{display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:100%;max-width:46px;height:27px;min-height:13px;
   border-radius:50%/45%;color:#fff;font-weight:700;font-size:clamp(6.5px,1.3vh,9.5px);line-height:1;
   background:linear-gradient(180deg,#4d5058 0%,#383b42 52%,#2b2e34 100%);
   box-shadow:0 1.5px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.35);

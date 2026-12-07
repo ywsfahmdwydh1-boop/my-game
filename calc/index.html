@@ -193,6 +193,39 @@ body::after{content:"";position:fixed;inset:auto -20% -35% -20%;height:60%;point
 .hb-btn.danger{color:#ff9b96;border-color:rgba(255,107,107,.28);background:rgba(255,107,107,.07)}
 .hb-btn.danger.arm{color:#fff;background:rgba(255,107,107,.85);border-color:transparent}
 
+
+/* ---------- scientific: photo skin ---------- */
+.skinstage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:2px 0}
+.skin{position:relative;width:100%;height:100%;direction:ltr;
+  filter:drop-shadow(0 14px 22px rgba(0,0,0,.6))}
+.skin-img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
+  -webkit-user-drag:none;user-select:none}
+.hits{position:absolute;inset:0;z-index:1}
+.hit{position:absolute;border:0;padding:0;margin:0;background:transparent;border-radius:12px;
+  -webkit-tap-highlight-color:transparent;cursor:pointer;transition:background .07s,box-shadow .12s}
+.hit:active{background:rgba(255,255,255,.24);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+.hit.on-glow{box-shadow:inset 0 0 0 2px rgba(240,177,58,.8);background:rgba(240,177,58,.08)}
+.skin .lcd{position:absolute;left:8.6%;top:14.75%;width:79.3%;height:14.75%;z-index:5;
+  background:transparent;border:0;box-shadow:none;border-radius:3px;overflow:visible;
+  padding:3% 5% 4.2%;display:flex;flex-direction:column;justify-content:space-between;
+  color:#16210f;font-family:"Helvetica Neue",Arial,"Liberation Sans",sans-serif;
+  font-variant-numeric:tabular-nums}
+.skin .lcd::after{display:none}
+.skin .lcd-ind{height:calc(var(--sh)*.0135);font-size:calc(var(--sh)*.0125);gap:.7em;color:#93a58c;letter-spacing:.04em}
+.skin .lcd-ind .on{color:#17240f}
+.skin .lcd-expr{font-size:calc(var(--sh)*.0335);line-height:1.1;min-height:0;color:#1b2418;padding-top:.05em;
+  letter-spacing:.035em;justify-content:flex-end;text-align:right}
+.skin .lcd-res{font-size:calc(var(--sh)*.0525);line-height:1.02;letter-spacing:.03em;font-weight:700}
+.skin .lcd-cursor{width:.055em;height:.86em;vertical-align:-.05em;margin:0 .03em;opacity:.8}
+.skin .lcd-cursor:only-child{margin-right:auto;margin-left:.05em}
+.skin .mode-panel{inset:0 0 auto 0;border-radius:3px;padding:2.4% 3%;
+  background:linear-gradient(180deg,#e9efe3,#d2dec8);z-index:9;
+  box-shadow:0 6px 14px -6px rgba(0,0,0,.55),0 0 0 1px rgba(20,35,15,.35);
+  max-height:calc(var(--sh)*.30);overflow:auto}
+.skin .mode-panel .mp-t{font-size:calc(var(--sh)*.0155);padding-bottom:.2em}
+.skin .mode-panel .mp-row,.skin .mode-panel .mp-line{font-size:calc(var(--sh)*.0155)}
+.skin .mode-panel .mp-hint{font-size:calc(var(--sh)*.0135)}
+
 /* toast */
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);transform:translate(-50%,12px);
   background:rgba(18,20,28,.94);border:1px solid var(--line);color:#e9ecf5;font-size:12.5px;font-weight:700;
@@ -217,18 +250,20 @@ body::after{content:"";position:fixed;inset:auto -20% -35% -20%;height:60%;point
 
   <!-- ===== scientific ===== -->
   <section class="pane" id="pane-sci">
-    <div class="casio">
-      <div class="casio-top"><div class="solar"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="lcd" id="lcd">
-        <div class="lcd-ind" id="lcdInd">
-          <span id="indShift">S</span><span id="indAlpha">A</span><span id="indMem">M</span>
-          <span id="indAngle">D</span><span id="indMode">COMP</span>
+    <div class="skinstage" id="sciStage">
+      <div class="skin" id="sciSkin">
+        <img class="skin-img" src="1-skin480.webp" alt="" draggable="false">
+        <div class="lcd" id="lcd">
+          <div class="lcd-ind" id="lcdInd">
+            <span id="indShift">S</span><span id="indAlpha">A</span><span id="indMem">M</span>
+            <span id="indAngle">D</span><span id="indMode">COMP</span>
+          </div>
+          <div class="lcd-expr" id="lcdExpr"></div>
+          <div class="lcd-res" id="lcdRes">0</div>
+          <div class="mode-panel" id="modePanel"></div>
         </div>
-        <div class="lcd-expr" id="lcdExpr"></div>
-        <div class="lcd-res" id="lcdRes">0</div>
-        <div class="mode-panel" id="modePanel"></div>
+        <div class="hits" id="sciKeys"></div>
       </div>
-      <div id="sciKeys"></div>
     </div>
   </section>
 

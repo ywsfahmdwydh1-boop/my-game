@@ -309,6 +309,9 @@
     sk.style.width = W + 'px';
     sk.style.height = H + 'px';
     sk.style.setProperty('--sh', H + 'px');
+    var hs = $('#sciKeys');
+    if (hs) { hs.style.position = 'absolute'; hs.style.top = '0'; hs.style.left = '0';
+      hs.style.width = W + 'px'; hs.style.height = H + 'px'; }
   }
   function sciInsert(txt) {
     var st = S.sci;

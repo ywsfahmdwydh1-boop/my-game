@@ -11,7 +11,8 @@
 <title>الحاسبة</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
 :root{
   --bg:#05060a; --ink:#eef1f7; --dim:#8e94a8; --line:rgba(255,255,255,.09);
@@ -29,12 +30,12 @@ body{background:
 body::after{content:"";position:fixed;inset:auto -20% -35% -20%;height:60%;pointer-events:none;
   background:radial-gradient(50% 50% at 50% 50%,rgba(233,195,122,.10),transparent 70%);filter:blur(20px)}
 .app{position:relative;z-index:2;height:100dvh;max-width:430px;margin:0 auto;display:flex;flex-direction:column;
-  padding:calc(env(safe-area-inset-top,0px) + 8px) 10px calc(env(safe-area-inset-bottom,0px) + 8px)}
+  padding:calc(env(safe-area-inset-top,0px) + 2px) 0 calc(env(safe-area-inset-bottom,0px) + 2px)}
 .pane{flex:1;min-height:0;display:none;flex-direction:column}
 .pane.on{display:flex}
 
 /* ---------- tab bar ---------- */
-.tabbar{display:flex;gap:5px;padding:5px;margin-top:8px;border-radius:19px;
+.tabbar{display:flex;gap:5px;padding:5px;margin:0 10px;border-radius:19px;
   background:rgba(255,255,255,.055);border:1px solid var(--line);
   box-shadow:0 10px 30px -18px #000,inset 0 1px 0 rgba(255,255,255,.06)}
 .tab{flex:1;padding:11px 6px;border:0;border-radius:14px;background:transparent;
@@ -44,7 +45,7 @@ body::after{content:"";position:fixed;inset:auto -20% -35% -20%;height:60%;point
 .tab:active{transform:scale(.985)}
 
 /* ---------- iOS calculator ---------- */
-.ios{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 6px 4px}
+.ios{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 12px 4px}
 .ios-screen{flex:1;min-height:78px;display:flex;flex-direction:column;justify-content:flex-end;
   align-items:stretch;gap:4px;padding:8px 12px 10px;overflow:hidden}
 .ios-expr{min-height:18px;text-align:right;direction:ltr;color:#8b8f99;font-size:14px;font-weight:500;
@@ -164,7 +165,7 @@ body::after{content:"";position:fixed;inset:auto -20% -35% -20%;height:60%;point
   font-size:6.5px;font-weight:800;color:#f0c97a}
 
 /* ---------- history ---------- */
-.hist{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px}
+.hist{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;padding:0 12px}
 .hist-head{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 0}
 .hist-head h2{margin:0;font-size:15px;font-weight:800;letter-spacing:.2px}
 .hist-head span{font-size:11.5px;color:var(--dim)}
@@ -195,7 +196,7 @@ body::after{content:"";position:fixed;inset:auto -20% -35% -20%;height:60%;point
 
 
 /* ---------- scientific: photo skin ---------- */
-.skinstage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:2px 0}
+.skinstage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0}
 .skin{position:relative;width:100%;height:100%;direction:ltr;
   filter:drop-shadow(0 14px 22px rgba(0,0,0,.6))}
 .skin-img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
@@ -205,7 +206,7 @@ body::after{content:"";position:fixed;inset:auto -20% -35% -20%;height:60%;point
   -webkit-tap-highlight-color:transparent;cursor:pointer;transition:background .07s,box-shadow .12s}
 .hit:active{background:rgba(255,255,255,.24);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
 .hit.on-glow{box-shadow:inset 0 0 0 2px rgba(240,177,58,.8);background:rgba(240,177,58,.08)}
-.skin .lcd{position:absolute;left:8.6%;top:14.75%;width:79.3%;height:14.75%;z-index:5;
+.skin .lcd{position:absolute;left:10.7%;top:15.85%;width:79.4%;height:15.3%;z-index:5;
   background:transparent;border:0;box-shadow:none;border-radius:3px;overflow:visible;
   padding:3% 5% 4.2%;display:flex;flex-direction:column;justify-content:space-between;
   color:#16210f;font-family:"Helvetica Neue",Arial,"Liberation Sans",sans-serif;
@@ -288,6 +289,7 @@ body::after{content:"";position:fixed;inset:auto -20% -35% -20%;height:60%;point
 <div class="toast" id="toast"></div>
 <script src="engine.js"></script>
 <script src="modes.js"></script>
+<script src="skin-data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

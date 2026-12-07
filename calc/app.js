@@ -125,6 +125,7 @@
     if (t === 'history') renderHistory();
     render();
     if (t === 'sci') fitSkin();
+    if (t === 'simple') fitIOS();
   }
 
   /* ---------------- simple (iPhone) ---------------- */
@@ -187,6 +188,7 @@
     }
     $('#iosExpr').textContent = pretty(ex);
     $('#iosOut').textContent = out;
+    fitIOSNum();
   }
 
   /* ---------------- scientific ---------------- */
@@ -532,6 +534,27 @@
       var b = e.target.closest('.ik'); if (!b) return;
       iosPress(b.dataset.a);
     });
+    (function () {
+      var kb = $('#iosKeys');
+      var cur = null;
+      function on(e) {
+        var b = e.target.closest ? e.target.closest('.ik') : null;
+        if (!b) return;
+        if (cur && cur !== b) cur.classList.remove('pressed');
+        cur = b; b.classList.add('pressed');
+      }
+      function off() {
+        if (!cur) return;
+        var b = cur; cur = null;
+        setTimeout(function () { b.classList.remove('pressed'); }, 90);
+      }
+      kb.addEventListener('pointerdown', on, true);
+      kb.addEventListener('touchstart', on, true);
+      kb.addEventListener('pointerup', off, true);
+      kb.addEventListener('pointercancel', off, true);
+      kb.addEventListener('touchend', off, true);
+      window.addEventListener('pointerup', off, true);
+    })();
     $('#sciKeys').addEventListener('click', function (e) {
       var d = e.target.closest('[data-d]');
       if (d) { dpad(d.dataset.d); return; }
@@ -604,23 +627,44 @@
     var pane = $('#pane-simple');
     if (!pane) return;
     var h = pane.clientHeight, w = pane.clientWidth;
-    var screen = $('.ios-screen');
-    var sh = Math.max(78, Math.round(h * 0.26));
-    screen.style.height = sh + 'px';
-    var avail = h - sh - 6;
-    var key = Math.floor(Math.min((w - 12 - 27) / 4, (avail - 36) / 5));
-    key = Math.max(40, key);
+    var screen = pane.querySelector('.ios-screen');
+    var sh = Math.round(Math.min(Math.max(h * 0.30, 170), 300));
+    if (screen) screen.style.height = sh + 'px';
+    var avail = Math.max(200, h - sh - 8);
+    var pad = 20;
+    var gap = Math.max(8, Math.round(w * 0.028));
+    var keyW = Math.floor((w - pad - gap * 3) / 4);
+    var keyH = Math.floor((avail - gap * 4) / 5);
+    var key = Math.max(38, Math.min(keyW, keyH));
     var box = $('#iosKeys');
-    box.style.gap = Math.round(key * 0.13) + 'px';
-    box.style.width = (key * 4 + Math.round(key * 0.13) * 3) + 'px';
+    box.style.width = (key * 4 + gap * 3) + 'px';
+    box.style.height = avail + 'px';
+    box.style.gap = gap + 'px';
     var ks = box.querySelectorAll('.ik');
     for (var i = 0; i < ks.length; i++) {
       ks[i].style.width = key + 'px';
       ks[i].style.height = key + 'px';
-      ks[i].style.fontSize = Math.round(key * 0.38) + 'px';
+      ks[i].style.fontSize = Math.round(key * 0.40) + 'px';
     }
     var z = box.querySelector('.ik.zero');
-    if (z) { z.style.width = (key * 2 + Math.round(key * 0.13)) + 'px'; z.style.paddingLeft = Math.round(key * 0.28) + 'px'; }
+    if (z) {
+      z.style.width = (key * 2 + gap) + 'px';
+      z.style.paddingLeft = Math.round(key * 0.34) + 'px';
+    }
+    fitIOSNum();
+  }
+
+  /* big number, bottom-right, shrinks as it grows (iPhone behaviour) */
+  function fitIOSNum() {
+    var el = $('#iosOut'); if (!el) return;
+    var pane = $('#pane-simple'); if (!pane) return;
+    var max = Math.round(Math.min(pane.clientWidth * 0.26, 96));
+    var guard = 0;
+    el.style.setProperty('font-size', max + 'px', 'important');
+    while (el.scrollWidth > el.clientWidth + 1 && max > 28 && guard++ < 40) {
+      max -= 4;
+      el.style.setProperty('font-size', max + 'px', 'important');
+    }
   }
 
   /* ---------------- boot ---------------- */

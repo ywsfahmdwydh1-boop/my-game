@@ -126,6 +126,18 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(-
 .dmgline{display:flex;justify-content:space-between;font-size:12.5px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.09)}
 .dmgline:last-child{border:0}
 .load{position:absolute;inset:0;display:grid;place-items:center;background:var(--ink);z-index:20;font-weight:900;color:var(--gold)}
+.prev{position:relative;height:196px;border-radius:18px;overflow:hidden;margin-bottom:14px;
+  border:1px solid var(--line);background:radial-gradient(85% 130% at 50% 0%,#1b2338 0%,#0a0d16 62%,#06070b 100%)}
+.prev canvas{width:100%;height:100%;display:block}
+.prev .pvt{position:absolute;top:10px;inset-inline-start:12px;font-size:10.5px;font-weight:800;color:var(--dim);
+  letter-spacing:.4px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:99px;padding:3px 9px}
+#scrGarage .panel{max-height:calc(100% - 60px);overflow-y:auto}
+@media (max-width:560px){.prev{height:150px}}
+@media (min-width:820px){
+  #scrGarage .panel{position:relative;max-height:none;overflow:visible;padding-inline-end:min(36%,400px)}
+  #scrGarage .prev{position:absolute;top:16px;bottom:16px;inset-inline-end:16px;width:min(32%,380px);
+    height:auto;margin:0}
+}
 @media (min-width:820px) and (hover:hover){
   .touch{display:none}
 }
@@ -204,6 +216,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(-
       <div class="coins"><span class="c">🪙</span><b id="cGarage">0</b></div>
     </div>
     <div class="panel">
+      <div class="prev" id="gPrevWrap"><canvas id="gPrev"></canvas><span class="pvt">معاينة ٣D</span></div>
       <div class="ptitle"><h2 id="gName">—</h2><small id="gState"></small></div>
       <div class="hcards" id="gList"></div>
       <div class="lbl">اللون</div>

@@ -189,69 +189,61 @@
 
   /* ---------------- scientific ---------------- */
   var SCI_TOP = [
-    ['SHIFT', '', '', 'shift', 'gold top'], ['ALPHA', '', '', 'alpha', 'red top'], ['PAD', '', '', 'pad', ''],
-    ['MODE', 'SETUP', '', 'mode', 'fn'], ['ON', 'OFF', '', 'ac', 'fn'],
-    ['SOLVE', '', '', 'eq', 'fn'], ['CALC', 'SOLVE', '', 'calc', 'fn'],
-    ['x⁻¹', 'x!', '', 'inv', 'fn'], ['log▫', '', '', 'logb', 'fn']
+    ['SHIFT', '', '', 'shift', '1/1', 'gold'],
+    ['ALPHA', '', '', 'alpha', '1/2', 'red'],
+    ['SOLVE', '', '', 'eq', '2/1', ''],
+    ['CALC', '', '', 'calc', '3/1', ''],
+    ['x\u207b\u00b9', 'x!', '', 'inv', '2/2', ''],
+    ['log\u25ab', '', '', 'logb', '3/2', ''],
+    ['MODE', '', 'SETUP', 'mode', '1/5', ''],
+    ['ON', '', 'OFF', 'ac', '2/5', '']
   ];
   var SCI_FN = [
-    ['a⁄b', '', '', 'frac', 'fn'], ['√', '∛', '', 'sqrt', 'fn'], ['x²', 'x³', '', 'sq', 'fn'],
-    ['x^', 'ˣ√', '', 'pow', 'fn'], ['log', '10ˣ', '', 'log', 'fn'], ['ln', 'eˣ', '', 'ln', 'fn'],
-    ['(-)', '', 'C', 'neg', 'fn'], ['°′″', '', 'D', 'dms', 'fn'], ['hyp', 'sinh⁻¹', 'E', 'hyp', 'fn'],
-    ['sin', 'sin⁻¹', '', 'sin', 'fn'], ['cos', 'cos⁻¹', 'F', 'cos', 'fn'], ['tan', 'tan⁻¹', '', 'tan', 'fn'],
-    ['RCL', 'STO', '', 'rcl', 'fn'], ['ENG', 'i', 'Y', 'eng', 'fn'], ['(', '%', 'A', 'lp', 'fn'],
-    [')', ',', 'B', 'rp', 'fn'], ['S⇔D', 'd/c', 'X', 'sd', 'fn'], ['M+', 'M−', 'M', 'mplus', 'fn']
+    ['a\u2044b', '', '', 'frac', '', ''], ['\u221a', '\u221b', '', 'sqrt', '', ''], ['x\u00b2', 'x\u00b3', '', 'sq', '', ''],
+    ['x^', '\u02e3\u221a', '', 'pow', '', ''], ['log', '10\u02e3', '', 'log', '', ''], ['ln', 'e\u02e3', '', 'ln', '', ''],
+    ['(-)', '', 'C', 'neg', '', ''], ['\u00b0\u2032\u2033', '', 'D', 'dms', '', ''], ['hyp', 'sinh\u207b\u00b9', 'E', 'hyp', '', ''],
+    ['sin', 'sin\u207b\u00b9', '', 'sin', '', ''], ['cos', 'cos\u207b\u00b9', 'F', 'cos', '', ''], ['tan', 'tan\u207b\u00b9', '', 'tan', '', ''],
+    ['RCL', 'STO', '', 'rcl', '', ''], ['ENG', 'i', 'Y', 'eng', '', ''], ['(', '%', 'A', 'lp', '', ''],
+    [')', ',', 'B', 'rp', '', ''], ['S\u21d4D', 'd/c', 'X', 'sd', '', ''], ['M+', 'M\u2212', 'M', 'mplus', '', '']
   ];
   var SCI_NUM = [
-    ['7', 'CONST', '', 'd:7', 'num'], ['8', 'CONV', '', 'd:8', 'num'], ['9', 'CLR', '', 'd:9', 'num'],
-    ['DEL', 'INS', '', 'del', 'act'], ['AC', 'OFF', '', 'ac', 'act'],
-    ['4', 'MATRIX', '', 'd:4', 'num'], ['5', 'VECTOR', '', 'd:5', 'num'], ['6', '', '', 'd:6', 'num'],
-    ['×', 'nPr', '', 'op:*', 'num'], ['÷', 'nCr', '', 'op:/', 'num'],
-    ['1', 'STAT', '', 'd:1', 'num'], ['2', 'CMPLX', '', 'd:2', 'num'], ['3', 'BASE', '', 'd:3', 'num'],
-    ['+', 'Pol', '', 'op:+', 'num'], ['−', 'Rec', '', 'op:-', 'num'],
-    ['0', 'Rnd', '', 'd:0', 'num'], ['.', 'Ran#', '', 'dot', 'num'], ['×10ˣ', 'π', '', 'e10', 'num'],
-    ['Ans', 'DRG', '', 'ans', 'num'], ['=', '', '', 'eq', 'eq']
+    ['7', 'CONST', '', 'd:7', '', ''], ['8', 'CONV', '', 'd:8', '', ''], ['9', 'CLR', '', 'd:9', '', ''],
+    ['DEL', 'INS', '', 'del', '', 'del'], ['AC', 'OFF', '', 'ac', '', 'ac'],
+    ['4', 'MATRIX', '', 'd:4', '', ''], ['5', 'VECTOR', '', 'd:5', '', ''], ['6', '', '', 'd:6', '', ''],
+    ['\u00d7', 'nPr', '', 'op:*', '', 'ops'], ['\u00f7', 'nCr', '', 'op:/', '', 'ops'],
+    ['1', 'STAT', '', 'd:1', '', ''], ['2', 'CMPLX', '', 'd:2', '', ''], ['3', 'BASE', '', 'd:3', '', ''],
+    ['+', 'Pol', '', 'op:+', '', 'ops'], ['\u2212', 'Rec', '', 'op:-', '', 'ops'],
+    ['0', 'Rnd', '', 'd:0', '', ''], ['.', 'Ran#', '', 'dot', '', ''], ['\u00d710\u02e3', '\u03c0', '', 'e10', '', ''],
+    ['Ans', 'DRG', '', 'ans', '', ''], ['=', '\u2248', '', 'eq', '', 'eq']
   ];
 
-  var SHIFT_MAP = {
-    sq: 'cube', sqrt: 'cbrt', pow: 'nroot', log: 'pow10', ln: 'expe',
-    sin: 'asin', cos: 'acos', tan: 'atan', hyp: 'hypinv',
-    rcl: 'sto', eng: 'iota', sd: 'dc', mplus: 'mminus', del: 'ins', ac: 'off', mode: 'setup',
-    'd:7': 'CONST', 'd:8': 'CONV', 'd:4': 'MATRIX', 'd:5': 'VECTOR',
-    'd:1': 'STAT', 'd:2': 'CMPLX', 'd:3': 'BASE', 'd:9': 'clr',
-    'd:0': 'rnd', dot: 'ran#', e10: 'pi', ans: 'drg', lp: 'lpct', rp: 'comma', inv: 'fact',
-    'op:*': 'npr', 'op:/': 'ncr', 'op:+': 'pol', 'op:-': 'rec'
-  };
-  var ALPHA_MAP = { lp: 'A', rp: 'B', neg: 'C', dms: 'D', hyp: 'E', cos: 'F', sd: 'X', eng: 'Y', mplus: 'M' };
+  function cell(k) {
+    return '<div class="cell" data-a="' + k[3] + '"' + (k[4] ? ' style="grid-area:' + k[4] + '"' : '') + '>' +
+      '<span class="up">' + (k[1] || '&nbsp;') + '</span>' +
+      '<span class="fk ' + (k[5] || '') + '">' + k[0] + '</span>' +
+      '<span class="dn">' + (k[2] || '&nbsp;') + '</span></div>';
+  }
+  function ncell(k) {
+    return '<div class="ncell" data-a="' + k[3] + '">' +
+      '<span class="up">' + (k[1] || '&nbsp;') + '</span>' +
+      '<span class="nk ' + (k[5] || '') + '">' + k[0] + '</span>' +
+      '<span class="dn">' + (k[2] || '&nbsp;') + '</span></div>';
+  }
 
   function buildSci() {
     var html = '<div class="top-grid">';
-    SCI_TOP.forEach(function (k) {
-      if (k[3] === 'pad') { html += '<div class="pad"><div class="pad-in" id="dpad"></div></div>'; return; }
-      html += '<button class="k ' + k[4] + '" data-a="' + k[3] + '">' +
-        (k[1] ? '<span class="sh">' + k[1] + '</span>' : '') +
-        '<span class="lb">' + k[0] + '</span></button>';
-    });
-    html += '</div><div class="fn-grid">';
-    SCI_FN.forEach(function (k) {
-      html += '<button class="k ' + k[4] + '" data-a="' + k[3] + '">' +
-        (k[1] ? '<span class="sh">' + k[1] + '</span>' : '') +
-        (k[2] ? '<span class="al">' + k[2] + '</span>' : '') +
-        '<span class="lb">' + k[0] + '</span></button>';
-    });
+    SCI_TOP.forEach(function (k) { html += cell(k); });
+    html += '<div class="padwrap"><div class="pad" id="dpad"></div></div></div>';
+    html += '<div class="fn-grid">';
+    SCI_FN.forEach(function (k) { html += cell(k); });
     html += '</div><div class="num-grid">';
-    SCI_NUM.forEach(function (k) {
-      html += '<button class="k ' + k[4] + '" data-a="' + k[3] + '">' +
-        (k[1] ? '<span class="sh">' + k[1] + '</span>' : '') +
-        (k[2] ? '<span class="al">' + k[2] + '</span>' : '') +
-        '<span class="lb">' + k[0] + '</span></button>';
-    });
+    SCI_NUM.forEach(function (k) { html += ncell(k); });
     html += '</div>';
     $('#sciKeys').innerHTML = html;
     $('#dpad').innerHTML =
-      '<span></span><button data-d="up">▲</button><span></span>' +
-      '<button data-d="left">◀</button><button data-d="ok" class="ok">OK</button><button data-d="right">▶</button>' +
-      '<span></span><button data-d="down">▼</button><span></span>';
+      '<span></span><button data-d="up">\u25b2</button><span></span>' +
+      '<button data-d="left">\u25c0</button><button data-d="ok" class="ok">OK</button><button data-d="right">\u25b6</button>' +
+      '<span></span><button data-d="down">\u25bc</button><span></span>';
   }
 
   function sciInsert(txt) {
@@ -460,7 +452,7 @@
     $('#indAngle').textContent = S.angle === 'DEG' ? 'D' : (S.angle === 'RAD' ? 'R' : 'G');
     $('#indMode').textContent = S.mode;
 
-    var keys = document.querySelectorAll('#sciKeys .k');
+    var keys = document.querySelectorAll('#sciKeys [data-a]');
     for (var i = 0; i < keys.length; i++) {
       var a = keys[i].dataset.a;
       keys[i].classList.toggle('on-glow', !!(st.shift && SHIFT_MAP[a]) || !!(st.alpha && ALPHA_MAP[a]));
@@ -474,8 +466,9 @@
       iosPress(b.dataset.a);
     });
     $('#sciKeys').addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.d) { dpad(b.dataset.d); return; }
+      var d = e.target.closest('[data-d]');
+      if (d) { dpad(d.dataset.d); return; }
+      var b = e.target.closest('[data-a]'); if (!b) return;
       sciPress(b.dataset.a);
     });
     $('#tabbar').addEventListener('click', function (e) {

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#141726"/><stop offset="1" stop-color="#07080d"/></linearGradient>
+<linearGradient id="car" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd479"/><stop offset="1" stop-color="#e0a13a"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<path d="M256 96a160 160 0 1 0 0 320 160 160 0 0 0 0-320zm0 24a136 136 0 1 1 0 272 136 136 0 0 1 0-272z" fill="#2a2f45"/>
+<path d="M118 300c8-52 30-84 62-96 22-8 54-12 76-12s54 4 76 12c32 12 54 44 62 96 4 26-6 40-26 40H144c-20 0-30-14-26-40z" fill="url(#car)"/>
+<path d="M186 250c14-10 42-16 70-16s56 6 70 16c8 6 4 16-8 16H194c-12 0-16-10-8-16z" fill="#0d1020" opacity="0.85"/>
+<circle cx="180" cy="344" r="30" fill="#0d1020"/><circle cx="180" cy="344" r="12" fill="#4a5169"/>
+<circle cx="332" cy="344" r="30" fill="#0d1020"/><circle cx="332" cy="344" r="12" fill="#4a5169"/>
+<path d="M256 168l38 44h-76z" fill="#e0a13a"/>
+</svg>
